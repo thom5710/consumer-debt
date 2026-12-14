@@ -29,7 +29,8 @@ def main() -> None:
     for mart in MARTS:
         path = OUT / f"{mart}.csv"
         # FIPS codes are text with leading zeros; CSV keeps them as written ("01001").
-        con.sql(f"copy (select * from {mart}) to '{path}' (header, delimiter ',')")
+        # Sorted so a rerun on the same data produces an identical file (clean git diffs).
+        con.sql(f"copy (select * from {mart} order by all) to '{path}' (header, delimiter ',')")
         n = con.sql(f"select count(*) from {mart}").fetchall()[0][0]
         print(f"  {path.relative_to(REPO_ROOT)}: {n:,} rows")
 
