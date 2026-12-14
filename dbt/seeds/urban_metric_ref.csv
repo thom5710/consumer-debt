@@ -1,0 +1,23 @@
+metric,metric_label,unit,description
+totcoll,Share with any debt in collections,share,Share of people with a credit record who have any debt in collections
+totcollpos_p50,Median debt in collections,usd,Median amount in collections among people with any debt in collections
+medcoll,Share with medical debt in collections,share,Share of people with a credit record who have medical debt in collections
+medcollpos_p50,Median medical debt in collections,usd,Median medical debt in collections among people with any
+carddelrate,Credit card delinquency rate,share,Share of people with card debt who are 60+ days delinquent
+carddelpos_p50,Median delinquent card debt,usd,Median delinquent card debt among people delinquent on a card
+autoretdelrate,Auto/retail loan delinquency rate,share,Share of people with an auto loan or lease or retail installment loan who are 60+ days delinquent
+autoretopen,Share with auto or retail loan,share,Share of people with a credit record who have an auto loan or lease or retail installment loan
+autoopen,Share with auto loan,share,Share of people with a credit record who have an auto loan or lease
+stddelderogofstdtot,Student loan delinquency rate,share,Share of student loan holders 60+ days past due or in default
+stdtot,Share with student loan debt,share,Share of people with a credit record who have any student loan debt
+stdtotpos_p50,Median student loan debt,usd,Median student loan debt among people with any
+stddelderogpos_p50,Median delinquent student loan debt,usd,Median delinquent student loan debt among people delinquent
+stdmonthpos_p50,Median monthly student loan payment,usd,Median monthly payment owed on open student loan accounts
+household_income_avg,Average household income,usd,Average household income in 2024 dollars (ACS)
+poc,Share of people of color,share,Share of residents who are people of color (ACS)
+nohealthinsurance,Share without health insurance,share,Share of people without health insurance coverage (ACS)
+educ_ltBA,Share without a bachelor's degree,share,Share of people 25+ with less than a bachelor's degree (ACS)
+poprural,Share living in rural areas,share,Share of people living in a rural area (2020 Census)
+delinquency_by_credit,Auto delinquency rate: subprime,share,Auto/retail delinquency rate for VantageScore 300-600
+delinquency_by_credit_near,Auto delinquency rate: near prime,share,Auto/retail delinquency rate for VantageScore 601-660
+delinquency_by_credit_pr,Auto delinquency rate: prime,share,Auto/retail delinquency rate for VantageScore 661-850

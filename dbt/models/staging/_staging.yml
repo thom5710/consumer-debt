@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_nyfed_national
+    description: NY Fed Household Debt and Credit Report, national quarterly series (latest pull).
+    tests:
+      - unique_combination: {arguments: {columns: [quarter_end, measure, debt_type]}}
+    columns:
+      - name: quarter_end
+        tests: [not_null]
+      - name: debt_type
+        tests:
+          - not_null
+          - relationships: {arguments: {to: "ref('debt_type_ref')", field: debt_type}}
+
+  - name: stg_nyfed_state
+    description: NY Fed state-level annual file (Q4 values), 50 states, DC and the U.S. total.
+    tests:
+      - unique_combination: {arguments: {columns: [state_abbr, year, measure, debt_type]}}
+    columns:
+      - name: state_abbr
+        tests: [not_null]
+
+  - name: stg_fed_dti
+    description: Federal Reserve household debt-to-income ranges by county, MSA and state, quarterly.
+    tests:
+      - unique_combination: {arguments: {columns: [geo_level, geo_code, year, qtr]}}
+    columns:
+      - name: dti_low
+        tests: [not_null, {in_range: {arguments: {min_value: 0, max_value: 20}}}]
+
+  - name: stg_urban_debt
+    description: Urban Institute Debt in America, one snapshot, long format. Shares converted to percent.
+    tests:
+      - unique_combination: {arguments: {columns: [geo_level, geo_code, metric, community]}}
+    columns:
+      - name: metric
+        tests:
+          - relationships: {arguments: {to: "ref('urban_metric_ref')", field: metric}}
+
+  - name: stg_fred
+    description: FRED national series (TDSP debt service ratio, PSAVERT personal saving rate).
+    tests:
+      - unique_combination: {arguments: {columns: [series_id, obs_date]}}

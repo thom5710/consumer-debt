@@ -1,0 +1,8 @@
+debt_type,debt_type_label,sort_order
+mortgage,Mortgage,1
+he_revolving,Home equity line,2
+auto,Auto loan,3
+credit_card,Credit card,4
+student_loan,Student loan,5
+other,Other,6
+all,All debt,0

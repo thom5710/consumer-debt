@@ -1,0 +1,12 @@
+# Raw data is rebuilt by `make pull`; never committed.
+data/raw/
+data/interim/
+*.duckdb
+*.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.user.yml
+__pycache__/
+.venv/
+.DS_Store

@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_geography
+    description: States and counties keyed by Census FIPS. Shared key with Project 8 (cost of living).
+    columns:
+      - name: geo_key
+        tests: [unique, not_null]
+
+  - name: mart_national_quarter
+    description: >
+      National debt by type and quarter, 2003 to latest. pct_balance_90plus is the share of outstanding
+      balances 90+ days late (a stock). pct_new_serious_delinq is the annualized share of balances that
+      newly went 90+ days late that quarter (a flow, and the better early-warning measure).
+    tests:
+      - unique_combination: {arguments: {columns: [quarter_end, debt_type]}}
+    columns:
+      - name: pct_balance_90plus
+        tests: [{in_range: {arguments: {min_value: 0, max_value: 100}}}]
+      - name: pct_new_serious_delinq
+        tests: [{in_range: {arguments: {min_value: 0, max_value: 100}}}]
+      - name: balance_trillions
+        tests: [{in_range: {arguments: {min_value: 0, max_value: 50}}}]
+
+  - name: mart_national_context
+    description: Quarterly debt service ratio, saving rate and share of consumers with a collection.
+    columns:
+      - name: quarter_end
+        tests: [unique, not_null]
+      - name: debt_service_ratio
+        tests: [{in_range: {arguments: {min_value: 0, max_value: 30}}}]
+
+  - name: mart_state_year
+    description: State per-capita balances and share of balances 90+ days late, by debt type, Q4 each year.
+    tests:
+      - unique_combination: {arguments: {columns: [state_fips, year, debt_type]}}
+    columns:
+      - name: state_name
+        tests: [not_null]
+      - name: pct_balance_90plus
+        tests: [{in_range: {arguments: {min_value: 0, max_value: 100}}}]
+
+  - name: mart_dti_year
+    description: Household debt-to-income range (not an exact value) for each state and county, Q4 each year.
+    tests:
+      - unique_combination: {arguments: {columns: [geo_level, fips, year]}}
+
+  - name: mart_county_snapshot
+    description: >
+      One row per county. Urban Institute credit-record measures (August 2026) plus the latest Q4
+      debt-to-income range from the Fed. Sources differ in timing; every chart labels its own.
+    columns:
+      - name: county_fips
+        tests: [unique, not_null]
+      - name: pct_in_collections
+        tests: [{in_range: {arguments: {min_value: 0, max_value: 100}}}]
+      - name: pct_card_delinquent
+        tests: [{in_range: {arguments: {min_value: 0, max_value: 100}}}]
+      - name: income_quintile
+        tests: [{accepted_values: {arguments: {values: [1, 2, 3, 4, 5], quote: false}}}]
+
+  - name: mart_state_snapshot
+    description: One row per state plus the nation (state_fips '00'), latest Urban snapshot.
+    columns:
+      - name: state_fips
+        tests: [unique, not_null]

@@ -1,0 +1,31 @@
+name: household_debt_stress
+version: "1.0.0"
+config-version: 2
+profile: household_debt_stress
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+vars:
+  # Pull scripts write here. Relative to this dbt/ folder.
+  raw_dir: "../data/raw"
+
+models:
+  household_debt_stress:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  household_debt_stress:
+    +column_types:
+      state_fips: varchar
+      county_fips: varchar
+
+flags:
+  send_anonymous_usage_stats: false

@@ -1,0 +1,8 @@
+# Local DuckDB file. No server, no login: anyone who clones the repo can run `dbt build`.
+household_debt_stress:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/household_debt.duckdb"
+      threads: 4
