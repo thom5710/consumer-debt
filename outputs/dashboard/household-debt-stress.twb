@@ -1,0 +1,807 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2025.1.0 (20251.25.0101.0000)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <style>
+    <style-rule element='all'>
+      <format attr='font-family' value='Tableau Book' />
+    </style-rule>
+  </style>
+  <datasources>
+    <datasource caption="National by quarter" inline='true' name='federated.nat' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="mart_national_quarter" name='textscan.nat'>
+            <connection class='textscan' directory="/Users/percythomas/MS MIS/Portfolio/consumer-debt/outputs/tableau" filename="mart_national_quarter.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.nat' name="mart_national_quarter.csv" table="[mart_national_quarter#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='date' name="quarter_end" ordinal='0' />
+            <column datatype='integer' name="year" ordinal='1' />
+            <column datatype='integer' name="quarter" ordinal='2' />
+            <column datatype='string' name="debt_type" ordinal='3' />
+            <column datatype='string' name="debt_type_label" ordinal='4' />
+            <column datatype='integer' name="sort_order" ordinal='5' />
+            <column datatype='real' name="balance_trillions" ordinal='6' />
+            <column datatype='real' name="pct_balance_90plus" ordinal='7' />
+            <column datatype='real' name="pct_new_serious_delinq" ordinal='8' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='date' name='[quarter_end]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[year]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[quarter]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[debt_type]' role='dimension' type='nominal' />
+      <column datatype='string' name='[debt_type_label]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[sort_order]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[balance_trillions]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_balance_90plus]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_new_serious_delinq]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption="National context" inline='true' name='federated.ctx' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="mart_national_context" name='textscan.ctx'>
+            <connection class='textscan' directory="/Users/percythomas/MS MIS/Portfolio/consumer-debt/outputs/tableau" filename="mart_national_context.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.ctx' name="mart_national_context.csv" table="[mart_national_context#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='date' name="quarter_end" ordinal='0' />
+            <column datatype='integer' name="year" ordinal='1' />
+            <column datatype='integer' name="quarter" ordinal='2' />
+            <column datatype='real' name="debt_service_ratio" ordinal='3' />
+            <column datatype='real' name="personal_saving_rate" ordinal='4' />
+            <column datatype='real' name="pct_consumers_in_collections" ordinal='5' />
+            <column datatype='real' name="avg_collection_amount_usd" ordinal='6' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='date' name='[quarter_end]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[year]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[quarter]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[debt_service_ratio]' role='measure' type='quantitative' />
+      <column datatype='real' name='[personal_saving_rate]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_consumers_in_collections]' role='measure' type='quantitative' />
+      <column datatype='real' name='[avg_collection_amount_usd]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption="State by year" inline='true' name='federated.sty' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="mart_state_year" name='textscan.sty'>
+            <connection class='textscan' directory="/Users/percythomas/MS MIS/Portfolio/consumer-debt/outputs/tableau" filename="mart_state_year.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.sty' name="mart_state_year.csv" table="[mart_state_year#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="state_fips" ordinal='0' />
+            <column datatype='string' name="state_abbr" ordinal='1' />
+            <column datatype='string' name="state_name" ordinal='2' />
+            <column datatype='string' name="census_region" ordinal='3' />
+            <column datatype='integer' name="year" ordinal='4' />
+            <column datatype='string' name="debt_type" ordinal='5' />
+            <column datatype='string' name="debt_type_label" ordinal='6' />
+            <column datatype='real' name="balance_per_capita_usd" ordinal='7' />
+            <column datatype='real' name="pct_balance_90plus" ordinal='8' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[state_fips]' role='dimension' type='nominal' />
+      <column datatype='string' name='[state_abbr]' role='dimension' type='nominal' semantic-role='[State].[Name]' />
+      <column datatype='string' name='[state_name]' role='dimension' type='nominal' />
+      <column datatype='string' name='[census_region]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[year]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[debt_type]' role='dimension' type='nominal' />
+      <column datatype='string' name='[debt_type_label]' role='dimension' type='nominal' />
+      <column datatype='real' name='[balance_per_capita_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_balance_90plus]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption="County snapshot" inline='true' name='federated.cty' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="mart_county_snapshot" name='textscan.cty'>
+            <connection class='textscan' directory="/Users/percythomas/MS MIS/Portfolio/consumer-debt/outputs/tableau" filename="mart_county_snapshot.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.cty' name="mart_county_snapshot.csv" table="[mart_county_snapshot#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="county_fips" ordinal='0' />
+            <column datatype='string' name="county_name" ordinal='1' />
+            <column datatype='string' name="county" ordinal='2' />
+            <column datatype='string' name="state_fips" ordinal='3' />
+            <column datatype='string' name="state_abbr" ordinal='4' />
+            <column datatype='string' name="state_name" ordinal='5' />
+            <column datatype='string' name="census_region" ordinal='6' />
+            <column datatype='string' name="urban_edition" ordinal='7' />
+            <column datatype='real' name="pct_in_collections" ordinal='8' />
+            <column datatype='real' name="pct_in_collections_coc" ordinal='9' />
+            <column datatype='real' name="pct_in_collections_white" ordinal='10' />
+            <column datatype='real' name="median_collections_usd" ordinal='11' />
+            <column datatype='real' name="pct_medical_collections" ordinal='12' />
+            <column datatype='real' name="pct_card_delinquent" ordinal='13' />
+            <column datatype='real' name="pct_auto_delinquent" ordinal='14' />
+            <column datatype='real' name="pct_student_delinquent" ordinal='15' />
+            <column datatype='real' name="pct_with_student_debt" ordinal='16' />
+            <column datatype='real' name="avg_household_income" ordinal='17' />
+            <column datatype='integer' name="income_quintile" ordinal='18' />
+            <column datatype='real' name="pct_people_of_color" ordinal='19' />
+            <column datatype='real' name="pct_uninsured" ordinal='20' />
+            <column datatype='real' name="pct_rural" ordinal='21' />
+            <column datatype='integer' name="dti_year" ordinal='22' />
+            <column datatype='string' name="dti_range_label" ordinal='23' />
+            <column datatype='integer' name="dti_range_rank" ordinal='24' />
+            <column datatype='real' name="dti_low" ordinal='25' />
+            <column datatype='real' name="dti_high" ordinal='26' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[county_fips]' role='dimension' type='nominal' />
+      <column datatype='string' name='[county_name]' role='dimension' type='nominal' />
+      <column datatype='string' name='[county]' role='dimension' type='nominal' semantic-role='[County].[Name]' />
+      <column datatype='string' name='[state_fips]' role='dimension' type='nominal' />
+      <column datatype='string' name='[state_abbr]' role='dimension' type='nominal' semantic-role='[State].[Name]' />
+      <column datatype='string' name='[state_name]' role='dimension' type='nominal' />
+      <column datatype='string' name='[census_region]' role='dimension' type='nominal' />
+      <column datatype='string' name='[urban_edition]' role='dimension' type='nominal' />
+      <column datatype='real' name='[pct_in_collections]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_in_collections_coc]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_in_collections_white]' role='measure' type='quantitative' />
+      <column datatype='real' name='[median_collections_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_medical_collections]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_card_delinquent]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_auto_delinquent]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_student_delinquent]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_with_student_debt]' role='measure' type='quantitative' />
+      <column datatype='real' name='[avg_household_income]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[income_quintile]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[pct_people_of_color]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_uninsured]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_rural]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[dti_year]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[dti_range_label]' role='dimension' type='nominal' />
+      <column datatype='integer' name='[dti_range_rank]' role='dimension' type='ordinal' />
+      <column datatype='real' name='[dti_low]' role='measure' type='quantitative' />
+      <column datatype='real' name='[dti_high]' role='measure' type='quantitative' />
+    </datasource>
+    <datasource caption="State snapshot" inline='true' name='federated.sts' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="mart_state_snapshot" name='textscan.sts'>
+            <connection class='textscan' directory="/Users/percythomas/MS MIS/Portfolio/consumer-debt/outputs/tableau" filename="mart_state_snapshot.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.sts' name="mart_state_snapshot.csv" table="[mart_state_snapshot#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name="state_fips" ordinal='0' />
+            <column datatype='string' name="state_abbr" ordinal='1' />
+            <column datatype='string' name="state_name" ordinal='2' />
+            <column datatype='string' name="census_region" ordinal='3' />
+            <column datatype='string' name="urban_edition" ordinal='4' />
+            <column datatype='real' name="pct_in_collections" ordinal='5' />
+            <column datatype='real' name="pct_in_collections_coc" ordinal='6' />
+            <column datatype='real' name="pct_in_collections_white" ordinal='7' />
+            <column datatype='real' name="median_collections_usd" ordinal='8' />
+            <column datatype='real' name="pct_medical_collections" ordinal='9' />
+            <column datatype='real' name="pct_card_delinquent" ordinal='10' />
+            <column datatype='real' name="pct_auto_delinquent" ordinal='11' />
+            <column datatype='real' name="pct_student_delinquent" ordinal='12' />
+            <column datatype='real' name="avg_household_income" ordinal='13' />
+            <column datatype='real' name="pct_uninsured" ordinal='14' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='string' name='[state_fips]' role='dimension' type='nominal' />
+      <column datatype='string' name='[state_abbr]' role='dimension' type='nominal' semantic-role='[State].[Name]' />
+      <column datatype='string' name='[state_name]' role='dimension' type='nominal' />
+      <column datatype='string' name='[census_region]' role='dimension' type='nominal' />
+      <column datatype='string' name='[urban_edition]' role='dimension' type='nominal' />
+      <column datatype='real' name='[pct_in_collections]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_in_collections_coc]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_in_collections_white]' role='measure' type='quantitative' />
+      <column datatype='real' name='[median_collections_usd]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_medical_collections]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_card_delinquent]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_auto_delinquent]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_student_delinquent]' role='measure' type='quantitative' />
+      <column datatype='real' name='[avg_household_income]' role='measure' type='quantitative' />
+      <column datatype='real' name='[pct_uninsured]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Delinquency by type">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#191919' fontsize='13'>Card, auto and mortgage debt are going bad faster than in 2019</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run fontcolor='#666666' fontsize='9'>Share of each debt type's balances that newly went 90+ days late (annualized), U.S., 2003 to Q3 2026. Student loan reporting was paused 2020-2025. Source: NY Fed Consumer Credit Panel/Equifax.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="National by quarter" name='federated.nat' />
+          </datasources>
+          <datasource-dependencies datasource='federated.nat'>
+            <column datatype='date' name='[quarter_end]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[debt_type]' role='dimension' type='nominal' />
+            <column datatype='string' name='[debt_type_label]' role='dimension' type='nominal' />
+            <column datatype='real' name='[pct_new_serious_delinq]' role='measure' type='quantitative' />
+            <column-instance column='[pct_new_serious_delinq]' derivation='Sum' name='[sum:pct_new_serious_delinq:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[quarter_end]' derivation='None' name='[none:quarter_end:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[debt_type_label]' derivation='None' name='[none:debt_type_label:nk]' pivot='key' type='nominal' />
+            <column-instance column='[debt_type]' derivation='None' name='[none:debt_type:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.nat].[none:debt_type:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:debt_type:nk]' member='"credit_card"' />
+              <groupfilter function='member' level='[none:debt_type:nk]' member='"student_loan"' />
+              <groupfilter function='member' level='[none:debt_type:nk]' member='"auto"' />
+              <groupfilter function='member' level='[none:debt_type:nk]' member='"mortgage"' />
+            </groupfilter>
+          </filter>
+
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.nat].[none:debt_type_label:nk]' />
+            </encodings>
+
+          </pane>
+        </panes>
+        <rows>[federated.nat].[sum:pct_new_serious_delinq:qk]</rows>
+        <cols>[federated.nat].[none:quarter_end:qk]</cols>
+      </table>
+      <simple-id uuid='{574AF1FF-D0B4-5D1D-B7B7-4BB737E19396}' />
+    </worksheet>
+    <worksheet name="Card balances 90+ late">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#191919' fontsize='13'>12.9% of card balances are seriously late, near the 2010 peak (13.7%)</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run fontcolor='#666666' fontsize='9'>Share of credit card balances 90+ days late. Source: NY Fed, Q3 2026.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="National by quarter" name='federated.nat' />
+          </datasources>
+          <datasource-dependencies datasource='federated.nat'>
+            <column datatype='date' name='[quarter_end]' role='dimension' type='ordinal' />
+            <column datatype='string' name='[debt_type]' role='dimension' type='nominal' />
+            <column datatype='real' name='[pct_balance_90plus]' role='measure' type='quantitative' />
+            <column-instance column='[pct_balance_90plus]' derivation='Sum' name='[sum:pct_balance_90plus:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[quarter_end]' derivation='None' name='[none:quarter_end:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[debt_type]' derivation='None' name='[none:debt_type:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.nat].[none:debt_type:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:debt_type:nk]' member='"credit_card"' />
+            </groupfilter>
+          </filter>
+
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#257de0' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.nat].[sum:pct_balance_90plus:qk]</rows>
+        <cols>[federated.nat].[none:quarter_end:qk]</cols>
+      </table>
+      <simple-id uuid='{CDE67917-2D06-5FDE-9080-5586A7DEAFF6}' />
+    </worksheet>
+    <worksheet name="Debt payments share of income">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#191919' fontsize='13'>Debt payments take less of income than in 2019</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run fontcolor='#666666' fontsize='9'>Required household debt payments as % of disposable income. Source: FRED (TDSP), through Q2 2026.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="National context" name='federated.ctx' />
+          </datasources>
+          <datasource-dependencies datasource='federated.ctx'>
+            <column datatype='date' name='[quarter_end]' role='dimension' type='ordinal' />
+            <column datatype='real' name='[debt_service_ratio]' role='measure' type='quantitative' />
+            <column-instance column='[debt_service_ratio]' derivation='Sum' name='[sum:debt_service_ratio:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[quarter_end]' derivation='None' name='[none:quarter_end:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#666666' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.ctx].[sum:debt_service_ratio:qk]</rows>
+        <cols>[federated.ctx].[none:quarter_end:qk]</cols>
+      </table>
+      <simple-id uuid='{E2BEA269-8497-54B6-8294-94B6A8B559BB}' />
+    </worksheet>
+    <worksheet name="County map">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#191919' fontsize='13'>Share of people with debt in collections, by county</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run fontcolor='#666666' fontsize='9'>August 2026 credit records. Gray: value suppressed (fewer than 50 people). Source: Urban Institute, Debt in America.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="County snapshot" name='federated.cty' />
+          </datasources>
+          <datasource-dependencies datasource='federated.cty'>
+            <column datatype='string' name='[county]' role='dimension' type='nominal' semantic-role='[County].[Name]' />
+            <column datatype='string' name='[state_abbr]' role='dimension' type='nominal' semantic-role='[State].[Name]' />
+            <column datatype='real' name='[pct_in_collections]' role='measure' type='quantitative' />
+            <column datatype='real' name='[pct_card_delinquent]' role='measure' type='quantitative' />
+            <column datatype='real' name='[avg_household_income]' role='measure' type='quantitative' />
+            <column datatype='string' name='[dti_range_label]' role='dimension' type='nominal' />
+            <column-instance column='[pct_in_collections]' derivation='Sum' name='[sum:pct_in_collections:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[state_abbr]' derivation='None' name='[none:state_abbr:nk]' pivot='key' type='nominal' />
+            <column-instance column='[county]' derivation='None' name='[none:county:nk]' pivot='key' type='nominal' />
+            <column-instance column='[pct_card_delinquent]' derivation='Sum' name='[sum:pct_card_delinquent:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[avg_household_income]' derivation='Sum' name='[sum:avg_household_income:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[dti_range_label]' derivation='None' name='[none:dti_range_label:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+
+
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Multipolygon' />
+            <encodings>
+              <color column='[federated.cty].[sum:pct_in_collections:qk]' /><lod column='[federated.cty].[none:state_abbr:nk]' /><lod column='[federated.cty].[none:county:nk]' /><tooltip column='[federated.cty].[sum:pct_card_delinquent:qk]' /><tooltip column='[federated.cty].[sum:avg_household_income:qk]' /><tooltip column='[federated.cty].[none:dti_range_label:nk]' />
+            </encodings>
+
+          </pane>
+        </panes>
+        <rows>[federated.cty].[Latitude (generated)]</rows>
+        <cols>[federated.cty].[Longitude (generated)]</cols>
+      </table>
+      <simple-id uuid='{EB50D892-ADAE-5A73-BEEF-A4E50F6E781E}' />
+    </worksheet>
+    <worksheet name="Collections by region">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#191919' fontsize='13'>Southern counties carry far more debt in collections</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run fontcolor='#666666' fontsize='9'>Median county, % of people with a credit record who have debt in collections, Aug 2026. Source: Urban Institute.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="County snapshot" name='federated.cty' />
+          </datasources>
+          <datasource-dependencies datasource='federated.cty'>
+            <column datatype='string' name='[census_region]' role='dimension' type='nominal' />
+            <column datatype='real' name='[pct_in_collections]' role='measure' type='quantitative' />
+            <column-instance column='[census_region]' derivation='None' name='[none:census_region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[pct_in_collections]' derivation='Median' name='[med:pct_in_collections:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+          <sort class='computed' column='[federated.cty].[none:census_region:nk]' direction='DESC' using='[federated.cty].[med:pct_in_collections:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.cty].[med:pct_in_collections:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#257de0' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.cty].[none:census_region:nk]</rows>
+        <cols>[federated.cty].[med:pct_in_collections:qk]</cols>
+      </table>
+      <simple-id uuid='{7C4B5294-9BF2-5AAF-A920-80A5A97A6942}' />
+    </worksheet>
+    <worksheet name="Card delinquency by state">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#191919' fontsize='13'>Card delinquency by state</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run fontcolor='#666666' fontsize='9'>% of card holders 60+ days late, Aug 2026. Source: Urban Institute.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="State snapshot" name='federated.sts' />
+          </datasources>
+          <datasource-dependencies datasource='federated.sts'>
+            <column datatype='string' name='[state_abbr]' role='dimension' type='nominal' semantic-role='[State].[Name]' />
+            <column datatype='real' name='[pct_card_delinquent]' role='measure' type='quantitative' />
+            <column-instance column='[state_abbr]' derivation='None' name='[none:state_abbr:nk]' pivot='key' type='nominal' />
+            <column-instance column='[pct_card_delinquent]' derivation='Sum' name='[sum:pct_card_delinquent:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+          <sort class='computed' column='[federated.sts].[none:state_abbr:nk]' direction='DESC' using='[federated.sts].[sum:pct_card_delinquent:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#257de0' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.sts].[none:state_abbr:nk]</rows>
+        <cols>[federated.sts].[sum:pct_card_delinquent:qk]</cols>
+      </table>
+      <simple-id uuid='{774CAF41-574E-5B8E-8955-F765F37ADE6E}' />
+    </worksheet>
+    <worksheet name="Income vs collections">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#191919' fontsize='13'>Lower-income counties have far more debt in collections</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run fontcolor='#666666' fontsize='9'>Each dot is a county. Average household income (ACS 2020-24) vs. share with debt in collections (Aug 2026). Source: Urban Institute.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="County snapshot" name='federated.cty' />
+          </datasources>
+          <datasource-dependencies datasource='federated.cty'>
+            <column datatype='string' name='[county_name]' role='dimension' type='nominal' />
+            <column datatype='string' name='[census_region]' role='dimension' type='nominal' />
+            <column datatype='real' name='[pct_in_collections]' role='measure' type='quantitative' />
+            <column datatype='real' name='[avg_household_income]' role='measure' type='quantitative' />
+            <column-instance column='[pct_in_collections]' derivation='Sum' name='[sum:pct_in_collections:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[avg_household_income]' derivation='Sum' name='[sum:avg_household_income:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[census_region]' derivation='None' name='[none:census_region:nk]' pivot='key' type='nominal' />
+            <column-instance column='[county_name]' derivation='None' name='[none:county_name:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+
+
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[federated.cty].[none:census_region:nk]' /><lod column='[federated.cty].[none:county_name:nk]' />
+            </encodings>
+
+          </pane>
+        </panes>
+        <rows>[federated.cty].[sum:pct_in_collections:qk]</rows>
+        <cols>[federated.cty].[sum:avg_household_income:qk]</cols>
+      </table>
+      <simple-id uuid='{E78EDBAA-F7C1-554D-B71D-0443F2945B78}' />
+    </worksheet>
+    <worksheet name="By income fifth">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#191919' fontsize='13'>By income: a clear slope</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run fontcolor='#666666' fontsize='9'>Median county share in collections, by county income fifth (1 = lowest).</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="County snapshot" name='federated.cty' />
+          </datasources>
+          <datasource-dependencies datasource='federated.cty'>
+            <column datatype='real' name='[pct_in_collections]' role='measure' type='quantitative' />
+            <column datatype='integer' name='[income_quintile]' role='dimension' type='ordinal' />
+            <column-instance column='[pct_in_collections]' derivation='Median' name='[med:pct_in_collections:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[income_quintile]' derivation='None' name='[none:income_quintile:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+
+
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.cty].[med:pct_in_collections:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#257de0' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.cty].[med:pct_in_collections:qk]</rows>
+        <cols>[federated.cty].[none:income_quintile:ok]</cols>
+      </table>
+      <simple-id uuid='{F803C9D1-536A-510D-B4A8-B9E9C7919E7A}' />
+    </worksheet>
+    <worksheet name="By debt-to-income">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#191919' fontsize='13'>By debt-to-income: flat</run>
+          </formatted-text>
+        </title>
+        <caption>
+          <formatted-text>
+            <run fontcolor='#666666' fontsize='9'>Median county share in collections, by Fed household debt-to-income range, Q4 2025.</run>
+          </formatted-text>
+        </caption>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="County snapshot" name='federated.cty' />
+          </datasources>
+          <datasource-dependencies datasource='federated.cty'>
+            <column datatype='real' name='[pct_in_collections]' role='measure' type='quantitative' />
+            <column datatype='string' name='[dti_range_label]' role='dimension' type='nominal' />
+            <column-instance column='[pct_in_collections]' derivation='Median' name='[med:pct_in_collections:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[dti_range_label]' derivation='None' name='[none:dti_range_label:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+
+
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.cty].[med:pct_in_collections:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#257de0' />
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.cty].[med:pct_in_collections:qk]</rows>
+        <cols>[federated.cty].[none:dti_range_label:nk]</cols>
+      </table>
+      <simple-id uuid='{964B9F49-B899-5000-A4B6-0328B2CB8179}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Is it getting worse?">
+      <style />
+      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='14' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='55000' id='11' name="Delinquency by type" w='100000' x='0' y='0'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
+          <zone h='45000' id='12' name="Card balances 90+ late" w='50000' x='0' y='55000'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
+          <zone h='45000' id='13' name="Debt payments share of income" w='50000' x='50000' y='55000'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{F503824A-540B-5F07-B500-E8688D2B67D4}' />
+    </dashboard>
+    <dashboard name="Where?">
+      <style />
+      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='14' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='11' name="County map" w='65000' x='0' y='0'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
+          <zone h='35000' id='12' name="Collections by region" w='35000' x='65000' y='0'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
+          <zone h='65000' id='13' name="Card delinquency by state" w='35000' x='65000' y='35000'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{7CA9ADCA-8F5E-5DD6-A6F7-F24D211D2750}' />
+    </dashboard>
+    <dashboard name="Income vs. stress">
+      <style />
+      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='14' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='11' name="Income vs collections" w='55000' x='0' y='0'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
+          <zone h='50000' id='12' name="By income fifth" w='45000' x='55000' y='0'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
+          <zone h='50000' id='13' name="By debt-to-income" w='45000' x='55000' y='50000'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{A7153087-7D5A-5E0F-BFD7-C2DD92262703}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' hidden='true' maximized='true' name="Delinquency by type">
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+      <simple-id uuid='{226BAA1F-20B4-593C-A4A6-BF5F5FD59145}' />
+    </window>
+    <window class='worksheet' hidden='true' maximized='true' name="Card balances 90+ late">
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+      <simple-id uuid='{8D824E36-CE26-5DEC-B4D9-796B7324EB26}' />
+    </window>
+    <window class='worksheet' hidden='true' maximized='true' name="Debt payments share of income">
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+      <simple-id uuid='{5F10EF4F-0A51-527A-B6EB-9ECA437D2A70}' />
+    </window>
+    <window class='worksheet' hidden='true' maximized='true' name="County map">
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+      <simple-id uuid='{8502414E-C933-505C-9261-C34555BA735B}' />
+    </window>
+    <window class='worksheet' hidden='true' maximized='true' name="Collections by region">
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+      <simple-id uuid='{9DB190AE-699E-585B-B5BB-3EC73CE7CBDC}' />
+    </window>
+    <window class='worksheet' hidden='true' maximized='true' name="Card delinquency by state">
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+      <simple-id uuid='{F1436AC4-73F3-5567-80D0-CD28EC68D9D3}' />
+    </window>
+    <window class='worksheet' hidden='true' maximized='true' name="Income vs collections">
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+      <simple-id uuid='{023B83BE-96FA-5D7C-B856-A21EFC779A01}' />
+    </window>
+    <window class='worksheet' hidden='true' maximized='true' name="By income fifth">
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+      <simple-id uuid='{6CFDF3A6-E681-578C-AD0A-8DEA62B8B589}' />
+    </window>
+    <window class='worksheet' hidden='true' maximized='true' name="By debt-to-income">
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+      <simple-id uuid='{C1E639B2-57A2-5751-8074-3FA231FF8820}' />
+    </window>
+    <window class='dashboard' maximized='true' name="Is it getting worse?">
+      <viewpoints />
+      <active id='-1' />
+      <simple-id uuid='{3D51365D-5B1C-5C2A-96DD-29B2CB56D6BA}' />
+    </window>
+    <window class='dashboard' name="Where?">
+      <viewpoints />
+      <active id='-1' />
+      <simple-id uuid='{2919DBCA-A31F-5B17-823D-713A5C7D2FEA}' />
+    </window>
+    <window class='dashboard' name="Income vs. stress">
+      <viewpoints />
+      <active id='-1' />
+      <simple-id uuid='{A18393F2-6D8C-5FF0-92C2-E41B32DD1C0A}' />
+    </window>
+  </windows>
+</workbook>

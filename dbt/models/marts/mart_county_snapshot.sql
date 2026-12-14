@@ -13,6 +13,7 @@ dti as (
 select
     g.fips                                         as county_fips,
     g.geo_name                                     as county_name,
+    c.county_name                                  as county,          -- name only, for Tableau's County role
     g.state_fips,
     g.state_abbr,
     g.state_name,
@@ -41,6 +42,8 @@ select
     d.dti_low,
     d.dti_high
 from {{ ref('dim_geography') }} as g
+join {{ ref('county_ref') }} as c
+    on c.county_fips = g.fips
 left join {{ ref('int_urban_wide') }} as u
     on u.geo_level = 'county' and u.geo_code = g.fips
 left join dti as d
