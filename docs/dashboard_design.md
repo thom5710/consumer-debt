@@ -7,8 +7,8 @@ periods, so each chart title or caption says which data and date it uses.
 
 - **Share of balances newly going 90+ days late, by debt type, 2003 to Q3 2026** (card, auto, mortgage,
   student loan). This is my main trend line. It shows a change in a quarter or two, while the share of
-  balances already late takes much longer. The student loan spike in 2025 is reporting coming back after the
-  pandemic pause, not a sudden wave of new borrowers falling behind.
+  balances already late takes much longer. The student loan spike in 2025 is missed payments showing up on
+  credit reports again after the pandemic pause ended, so part of it is a backlog rather than one bad quarter.
 - **Debt payments as a share of disposable income** (FRED). It's drawn as its own chart, not as a second axis
   on the first one, because the two are different measures on different scales.
 
