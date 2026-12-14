@@ -68,8 +68,8 @@ Dashboard: *Tableau Public link coming soon.*
 ## How to run it
 
 ```bash
-git clone https://github.com/thom5710/household-debt-stress.git
-cd household-debt-stress
+git clone https://github.com/thom5710/consumer-debt.git
+cd consumer-debt
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make all    # pull data, dbt build, export CSVs, key numbers and charts

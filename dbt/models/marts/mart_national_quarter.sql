@@ -27,7 +27,7 @@ select
     p.debt_type,
     d.debt_type_label,
     d.sort_order,
-    case when p.debt_type = 'all' then t.total_balance else p.balance_trillions end as balance_trillions,
+    round(case when p.debt_type = 'all' then t.total_balance else p.balance_trillions end, 4) as balance_trillions,
     p.pct_balance_90plus,
     p.pct_new_serious_delinq
 from pivoted as p
