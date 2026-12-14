@@ -10,3 +10,4 @@ dbt/dbt_packages/
 __pycache__/
 .venv/
 .DS_Store
+outputs/dashboard/*.twb

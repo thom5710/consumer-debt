@@ -60,7 +60,9 @@ Some decisions I made along the way:
 
 ## Charts
 
-Dashboard: *Tableau Public link coming soon.*
+Dashboard: *Tableau Public link coming soon.* It has three tabs: "Is it getting worse?", "Where?" and "Income vs. stress". I built it in Tableau Public from the CSVs in `outputs/tableau/`.
+
+![First tab of the Tableau dashboard](outputs/figures/dashboard_preview.png)
 
 ![Share of balances newly going 90+ days late, by debt type](outputs/figures/01_national_flow_by_type.png)
 ![Debt in collections by county income vs. debt-to-income](outputs/figures/02_income_vs_dti.png)
