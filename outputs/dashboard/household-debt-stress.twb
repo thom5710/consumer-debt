@@ -270,7 +270,6 @@
         <rows>[federated.nat].[sum:pct_new_serious_delinq:qk]</rows>
         <cols>[federated.nat].[none:quarter_end:qk]</cols>
       </table>
-      <simple-id uuid='{574AF1FF-D0B4-5D1D-B7B7-4BB737E19396}' />
     </worksheet>
     <worksheet name="Card balances 90+ late">
       <layout-options>
@@ -326,7 +325,6 @@
         <rows>[federated.nat].[sum:pct_balance_90plus:qk]</rows>
         <cols>[federated.nat].[none:quarter_end:qk]</cols>
       </table>
-      <simple-id uuid='{CDE67917-2D06-5FDE-9080-5586A7DEAFF6}' />
     </worksheet>
     <worksheet name="Debt payments share of income">
       <layout-options>
@@ -376,7 +374,6 @@
         <rows>[federated.ctx].[sum:debt_service_ratio:qk]</rows>
         <cols>[federated.ctx].[none:quarter_end:qk]</cols>
       </table>
-      <simple-id uuid='{E2BEA269-8497-54B6-8294-94B6A8B559BB}' />
     </worksheet>
     <worksheet name="County map">
       <layout-options>
@@ -430,7 +427,6 @@
         <rows>[federated.cty].[Latitude (generated)]</rows>
         <cols>[federated.cty].[Longitude (generated)]</cols>
       </table>
-      <simple-id uuid='{EB50D892-ADAE-5A73-BEEF-A4E50F6E781E}' />
     </worksheet>
     <worksheet name="Collections by region">
       <layout-options>
@@ -481,7 +477,6 @@
         <rows>[federated.cty].[none:census_region:nk]</rows>
         <cols>[federated.cty].[med:pct_in_collections:qk]</cols>
       </table>
-      <simple-id uuid='{7C4B5294-9BF2-5AAF-A920-80A5A97A6942}' />
     </worksheet>
     <worksheet name="Card delinquency by state">
       <layout-options>
@@ -531,7 +526,6 @@
         <rows>[federated.sts].[none:state_abbr:nk]</rows>
         <cols>[federated.sts].[sum:pct_card_delinquent:qk]</cols>
       </table>
-      <simple-id uuid='{774CAF41-574E-5B8E-8955-F765F37ADE6E}' />
     </worksheet>
     <worksheet name="Income vs collections">
       <layout-options>
@@ -581,7 +575,6 @@
         <rows>[federated.cty].[sum:pct_in_collections:qk]</rows>
         <cols>[federated.cty].[sum:avg_household_income:qk]</cols>
       </table>
-      <simple-id uuid='{E78EDBAA-F7C1-554D-B71D-0443F2945B78}' />
     </worksheet>
     <worksheet name="By income fifth">
       <layout-options>
@@ -632,7 +625,6 @@
         <rows>[federated.cty].[med:pct_in_collections:qk]</rows>
         <cols>[federated.cty].[none:income_quintile:ok]</cols>
       </table>
-      <simple-id uuid='{F803C9D1-536A-510D-B4A8-B9E9C7919E7A}' />
     </worksheet>
     <worksheet name="By debt-to-income">
       <layout-options>
@@ -683,7 +675,6 @@
         <rows>[federated.cty].[med:pct_in_collections:qk]</rows>
         <cols>[federated.cty].[none:dti_range_label:nk]</cols>
       </table>
-      <simple-id uuid='{964B9F49-B899-5000-A4B6-0328B2CB8179}' />
     </worksheet>
   </worksheets>
   <dashboards>
@@ -697,7 +688,6 @@
           <zone h='45000' id='13' name="Debt payments share of income" w='50000' x='50000' y='55000'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
         </zone>
       </zones>
-      <simple-id uuid='{F503824A-540B-5F07-B500-E8688D2B67D4}' />
     </dashboard>
     <dashboard name="Where?">
       <style />
@@ -709,7 +699,6 @@
           <zone h='65000' id='13' name="Card delinquency by state" w='35000' x='65000' y='35000'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
         </zone>
       </zones>
-      <simple-id uuid='{7CA9ADCA-8F5E-5DD6-A6F7-F24D211D2750}' />
     </dashboard>
     <dashboard name="Income vs. stress">
       <style />
@@ -721,7 +710,6 @@
           <zone h='50000' id='13' name="By debt-to-income" w='45000' x='55000' y='50000'><zone-style><format attr='border-color' value='#ffffff' /><format attr='margin' value='6' /></zone-style></zone>
         </zone>
       </zones>
-      <simple-id uuid='{A7153087-7D5A-5E0F-BFD7-C2DD92262703}' />
     </dashboard>
   </dashboards>
   <windows source-height='30'>
@@ -730,78 +718,66 @@
         <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
         <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
       </cards>
-      <simple-id uuid='{226BAA1F-20B4-593C-A4A6-BF5F5FD59145}' />
     </window>
     <window class='worksheet' hidden='true' maximized='true' name="Card balances 90+ late">
       <cards>
         <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
         <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
       </cards>
-      <simple-id uuid='{8D824E36-CE26-5DEC-B4D9-796B7324EB26}' />
     </window>
     <window class='worksheet' hidden='true' maximized='true' name="Debt payments share of income">
       <cards>
         <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
         <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
       </cards>
-      <simple-id uuid='{5F10EF4F-0A51-527A-B6EB-9ECA437D2A70}' />
     </window>
     <window class='worksheet' hidden='true' maximized='true' name="County map">
       <cards>
         <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
         <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
       </cards>
-      <simple-id uuid='{8502414E-C933-505C-9261-C34555BA735B}' />
     </window>
     <window class='worksheet' hidden='true' maximized='true' name="Collections by region">
       <cards>
         <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
         <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
       </cards>
-      <simple-id uuid='{9DB190AE-699E-585B-B5BB-3EC73CE7CBDC}' />
     </window>
     <window class='worksheet' hidden='true' maximized='true' name="Card delinquency by state">
       <cards>
         <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
         <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
       </cards>
-      <simple-id uuid='{F1436AC4-73F3-5567-80D0-CD28EC68D9D3}' />
     </window>
     <window class='worksheet' hidden='true' maximized='true' name="Income vs collections">
       <cards>
         <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
         <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
       </cards>
-      <simple-id uuid='{023B83BE-96FA-5D7C-B856-A21EFC779A01}' />
     </window>
     <window class='worksheet' hidden='true' maximized='true' name="By income fifth">
       <cards>
         <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
         <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
       </cards>
-      <simple-id uuid='{6CFDF3A6-E681-578C-AD0A-8DEA62B8B589}' />
     </window>
     <window class='worksheet' hidden='true' maximized='true' name="By debt-to-income">
       <cards>
         <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
         <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
       </cards>
-      <simple-id uuid='{C1E639B2-57A2-5751-8074-3FA231FF8820}' />
     </window>
     <window class='dashboard' maximized='true' name="Is it getting worse?">
       <viewpoints />
       <active id='-1' />
-      <simple-id uuid='{3D51365D-5B1C-5C2A-96DD-29B2CB56D6BA}' />
     </window>
     <window class='dashboard' name="Where?">
       <viewpoints />
       <active id='-1' />
-      <simple-id uuid='{2919DBCA-A31F-5B17-823D-713A5C7D2FEA}' />
     </window>
     <window class='dashboard' name="Income vs. stress">
       <viewpoints />
       <active id='-1' />
-      <simple-id uuid='{A18393F2-6D8C-5FF0-92C2-E41B32DD1C0A}' />
     </window>
   </windows>
 </workbook>
