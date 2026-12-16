@@ -1,5 +1,7 @@
 # How stretched are U.S. households?
 
+![Late credit card debt is nearly back to its 2010 peak](outputs/figures/headline_card.png)
+
 ## The question
 
 Where are U.S. households most stretched by debt, what kind of debt is behind it, and is it getting worse?
