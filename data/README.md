@@ -15,13 +15,6 @@ SHA-256 checksum next to each, so every number in this repo traces back to one e
 `dbt/seeds/` holds small lookup files that are safe to commit (state FIPS codes and
 Census regions, county names, debt-type labels, Urban metric definitions).
 
-## What is deliberately not here
-
-- No lender, issuer or brand data of any kind. None of the sources above has a lender field; each pull
-  script still carries an empty `DROP_COLUMNS` list so that rule is visible in code.
-- No CFPB complaint data (it names companies).
-- No individual-level records. Every number is an aggregate for a place.
-
 ## Terms
 
 All sources are public. NY Fed data: cite "New York Fed Consumer Credit Panel/Equifax." Federal Reserve

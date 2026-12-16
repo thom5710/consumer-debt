@@ -8,8 +8,6 @@ Most debt coverage quotes national totals. I wanted to see which places are stru
 
 ## Data
 
-Everything here is public and aggregated by place. I didn't use any lender-level or complaint data.
-
 | Source | What I used | Coverage | Pulled |
 |---|---|---|---|
 | [NY Fed Household Debt and Credit Report](https://www.newyorkfed.org/microeconomics/hhdc) | Balances and delinquency by debt type, national (quarterly) and by state (yearly) | 2003 to Q3 2026; states through 2025 | Dec 14, 2026 |
@@ -37,7 +35,7 @@ Some decisions I made along the way:
   Urban counts people. They use different cutoffs (60 days late vs. 90) and different dates (August 2026 vs. Q4
   2025). A single score would hide all of that, so each chart names its own source and date instead.
 - The Fed doesn't publish an exact debt-to-income ratio by county. It puts each county in one of ten ranges.
-  So I map the ranges and never average them.
+  So I map the ranges as published.
 - For "is it getting worse," I used the share of balances that newly went 90+ days late in each quarter. The
   share that's already 90+ days late moves more slowly and shows problems later.
 
@@ -84,11 +82,11 @@ describes how the dashboard is put together. The NY Fed's next release, in Febru
 
 - The sources cover different periods. The credit-record data is from August 2026, debt-to-income is from Q4
   2025, and the state trends end in Q4 2025.
-- These are patterns across counties, not people. More debt in collections in lower-income counties doesn't mean
+- These are county-level patterns. More debt in collections in lower-income counties doesn't mean
   any particular low-income person has it. The race comparison is based on the makeup of each zip code, because
   the credit data has no race field.
 - Medical debt is undercounted. The credit bureaus stopped reporting most medical collections in 2022 and 2023,
-  so the drop reflects a reporting change, not people paying it off. I show it but don't trend it.
+  so the drop is a reporting change. I show it but don't trend it.
 - Student loan reporting was paused from 2020 to 2025. The dip and the 2025 spike come from the pause and its end.
 - Urban hides values based on fewer than 50 people, so 73 counties have no collections number. Connecticut has no
   county debt-to-income data after 2023.
